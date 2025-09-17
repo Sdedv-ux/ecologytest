@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Молодые Эко-Лидеры — анкета</title>
+  <style>
+    :root{
+      --bg:#f7f9fc;
+      --bg-gradient:linear-gradient(135deg, #e8f5e9, #f7f9fc);
+      --card:#fff;
+      --accent:#2e7d32;
+      --accent-light:#4caf50;
+      --muted:#6b7280;
+    }
+    body{
+      font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;
+      margin:0;
+      background:var(--bg-gradient);
+      color:#0f172a;
+    }
+    .container{max-width:840px;margin:36px auto;padding:24px}
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:28px;
+      box-shadow:0 6px 24px rgba(15,23,42,0.06);
+      border-top:6px solid var(--accent);
+    }
+    h1{
+      margin:0 0 6px;
+      font-size:22px;
+      color:var(--accent);
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    h1::before{
+      content:"🌱";
+      font-size:24px;
+    }
+    p.lead{margin:0 0 18px;color:var(--muted)}
+    label{display:block;font-weight:600;margin-bottom:6px;color:var(--accent)}
+    .hint{font-size:13px;color:var(--muted);margin-bottom:12px}
+    .field{margin-bottom:18px}
+    input[type=text], input[type=email], textarea, select{
+      width:100%;
+      padding:10px;
+      border:1px solid #dce5dc;
+      border-radius:8px;
+      font-size:14px;
+      transition:border-color 0.3s;
+    }
+    input[type=text]:focus, input[type=email]:focus, textarea:focus{
+      border-color:var(--accent-light);
+      outline:none;
+    }
+    .row{display:flex;gap:12px}
+    .col{flex:1}
+    .options{display:flex;flex-direction:column;gap:8px}
+    .option label{font-weight:500}
+    .actions{display:flex;gap:12px;justify-content:flex-end;margin-top:8px}
+    button{
+      background:var(--accent);
+      color:#fff;
+      border:0;
+      padding:10px 14px;
+      border-radius:8px;
+      font-weight:600;
+      cursor:pointer;
+      transition:background 0.3s;
+    }
+    button:hover{background:var(--accent-light)}
+    button.ghost{
+      background:transparent;
+      color:var(--accent);
+      border:1px solid #dce5dc;
+    }
+    button.ghost:hover{
+      background:#e8f5e9;
+    }
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+    @media (max-width:640px){.row{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Молодые Эко-Лидеры — анкета участника / Жас Эко-Лидерлер — қатнасыў анкети</h1>
+      <p class="lead">Спасибо за интерес! Заполните короткую анкету — это поможет нам лучше понять вашу идею и включить вас в программу.<br>Рахмет! Қысқаша анкетаны толтырың — бул бизни сиздиң идеяны тӱсиниўимизге және сизди программаға қосыўымызға жәрдем береди.</p>
+
+      <form id="survey">
+        <div class="field">
+          <label for="name">Фамилия и имя / Фамилия менен аты</label>
+          <input id="name" name="name" type="text" required />
+        </div>
+
+        <div class="row">
+          <div class="col field">
+            <label for="age">Возраст / Жасы</label>
+            <input id="age" name="age" type="text" />
+          </div>
+          <div class="col field">
+            <label for="city">Город / Қала</label>
+            <input id="city" name="city" type="text" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email (или телефон) / Email (немесе телефон)</label>
+          <input id="email" name="email" type="email" placeholder="example@gmail.com" />
+        </div>
+
+        <div class="field">
+          <label for="idea">Кратко опишите вашу эко-идею / Эко-идеяңызды қысқаша сипатлаңыз</label>
+          <textarea id="idea" name="idea" rows="4" placeholder="Например: организовать сбор пластиковых отходов в школе"></textarea>
+        </div>
+        <div class="field">
+            <label for="projects">В каких эко-проектах вы участвовали? / Қайсы эко-проектлерде қатнастыңыз?</label>
+            <textarea id="projects" name="projects" rows="3" placeholder="Опишите свой опыт участия в эко-проектах"></textarea>
+          </div>
+  
+          <div class="field">
+            <label for="leadership">Ваши лидерские качества / Сизниң лидерлик қәбилетлериңиз</label>
+            <textarea id="leadership" name="leadership" rows="3" placeholder="Опишите свои сильные стороны как лидера"></textarea>
+          </div>
+  
+          <div class="field">
+            <label>Согласие на участие / Қатнасыўға разылыҡ</label>
+            <div class="options">
+              <label class="option"><input type="radio" name="consent" value="yes" checked> Я согласен(на) участвовать в программе / Мен қатнасыўға разыман</label>
+              <label class="option"><input type="radio" name="consent" value="no"> Не согласен(на) / Разымес</label>
+            </div>
+          </div>
+  
+          <div class="field">
+            <label for="notes">Дополнительная информация (по желанию) / Қосымша информация (қаласа)</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Укажите удобное время для связи или ссылки на проект"></textarea>
+          </div>
+  
+          <div class="actions">
+            <button type="button" class="ghost" onclick="resetForm()">Очистить / Тазалау</button>
+            <button type="submit">Отправить / Жіберу</button>
+          </div>
+        </form>
+  
+        <footer>Эта страница — шаблон. Текст и вопросы можно менять прямо в HTML.<br>Бул бет — шаблон. Мәтин және сұрақлар HTML-де өзгертили ўмкин.</footer>
+      </div>
+    </div>
+  
+    <script>
+      const form = document.getElementById('survey');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = new FormData(form);
+        const obj = {};
+        for (const [k,v] of data.entries()){
+          if (obj[k]) {
+            if (Array.isArray(obj[k])) obj[k].push(v); else obj[k]=[obj[k],v];
+          } else obj[k]=v;
+        }
+        alert('Спасибо! Анкета отправлена.\n\nРахмет! Анкета жіберилди.\n\n' + JSON.stringify(obj, null, 2));
+        form.reset();
+      });
+      function resetForm(){ if(confirm('Очистить форму? / Форманы тазалау?')) form.reset(); }
+    </script>
+  </body>
+  </html>
